@@ -30,7 +30,9 @@ public class ordenacion_de_una_tabla {
         } catch (Exception e) {
             System.out.println("Error al leer archivo.");
             return;
-                    int size = lista.size() * 2;
+        }
+
+        int size = lista.size() * 2;
         int[] tabla = new int[size];
 
         for (int i = 0; i < tabla.length; i++) {
@@ -52,4 +54,20 @@ public class ordenacion_de_una_tabla {
         System.out.println("Ordenados:");
         System.out.println(ordenados);
 
+        
+        // CREAR ARCHIVO DE SALIDA (VERSIÓN BÁSICA)
+        
+        try {
+            FileWriter fw = new FileWriter("salida.txt");
+
+            for (int n : ordenados) {
+                fw.write(n + "\n");
+            }
+
+            fw.close();
+            System.out.println("Archivo salida.txt creado.");
+        } catch (Exception e) {
+            System.out.println("No se pudo crear salida.txt");
         }
+    }
+}
