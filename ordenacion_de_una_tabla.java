@@ -30,4 +30,26 @@ public class ordenacion_de_una_tabla {
         } catch (Exception e) {
             System.out.println("Error al leer archivo.");
             return;
+                    int size = lista.size() * 2;
+        int[] tabla = new int[size];
+
+        for (int i = 0; i < tabla.length; i++) {
+            tabla[i] = -1;
+        }
+
+        for (int n : lista) {
+            insertar(tabla, n);
+        }
+
+        ArrayList<Integer> ordenados = new ArrayList<>();
+
+        for (int i = 0; i < tabla.length; i++) {
+            if (tabla[i] != -1) {
+                ordenados.add(tabla[i]);
+            }
+        }
+
+        System.out.println("Ordenados:");
+        System.out.println(ordenados);
+
         }
