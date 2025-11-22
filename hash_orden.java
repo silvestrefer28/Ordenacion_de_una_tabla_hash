@@ -23,4 +23,29 @@ public class hash_orden {
                 tabla[pos].add(valor);
             }
             sc.close();
+                        // Sacar todos los valores en una sola lista
+            ArrayList<Integer> todos = new ArrayList<>();
+            for (int i = 0; i < tam; i++) {
+                for (int x : tabla[i]) {
+                    todos.add(x);
+                }
+            }
+
+            // Convertir a arreglo
+            int[] arr = new int[todos.size()];
+            for (int i = 0; i < todos.size(); i++) {
+                arr[i] = todos.get(i);
+            }
+
+            // Ordenar con bubble sort super simple
+            for (int i = 0; i < arr.length - 1; i++) {
+                for (int j = 0; j < arr.length - 1 - i; j++) {
+                    if (arr[j] > arr[j + 1]) {
+                        int temp = arr[j];
+                        arr[j] = arr[j + 1];
+                        arr[j + 1] = temp;
+                    }
+                }
+            }
+
 
